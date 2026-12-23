@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عمر وسها ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #30204d, #100b20 70%);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 35px 18px;
+    max-width: 650px;
+    margin: auto;
+}
+
+h1 {
+    color: #ffd6ec;
+    font-size: 29px;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 18px;
+}
+
+input {
+    padding: 14px;
+    width: 85%;
+    max-width: 300px;
+    border: 1px solid #e9a8d0;
+    border-radius: 25px;
+    text-align: center;
+    font-size: 17px;
+    margin: 15px 0;
+    background: #fff;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #e88abf;
+    color: #24132c;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover {
+    background: #ffc1e3;
+}
+
+.hidden {
+    display: none;
+}
+
+.moon {
+    font-size: 75px;
+    margin: 25px;
+}
+
+.stars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 35px auto;
+}
+
+.star {
+    font-size: 43px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.star:hover {
+    transform: scale(1.3);
+}
+
+.message {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,214,236,0.3);
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 20px;
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+.heart {
+    font-size: 85px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+.final {
+    color: #ffd6ec;
+    font-size: 23px;
+    line-height: 2;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="lock">
+
+    <div class="moon">🌙</div>
+
+    <h1>في سما معمولة لعمر و سها</h1>
+
+    <p>في مكان بعيد وسط النجوم<br>في حكاية مخصوص لينا إحنا الاتنين ❤️</p>
+
+    <input type="password" id="password" placeholder="اكتب الباسورد">
+
+    <br>
+
+    <button onclick="openSky()">افتح السما ✨</button>
+
+    <p id="error" style="color:#ff9bbd;"></p>
+
+</div>
+
+<div class="container hidden" id="sky">
+
+    <h1>نور نجوم عمر و سها ✨</h1>
+
+    <p>كل نجمة وراها حكاية صغيرة من حكايتنا<br>اضغط على كل النجوم ❤️</p>
+
+    <div class="stars" id="stars"></div>
+
+    <div id="starMessage" class="message hidden"></div>
+
+    <div id="ending" class="hidden">
+
+        <div class="heart">❤️</div>
+
+        <p class="final">
+            ولو الزمن رجع، هختارك تاني يا سها<br>
+            من بين كل النجوم، اخترتك انتي ❤️
+        </p>
+
+        <h2>سنة 2027 لينا سوا؟</h2>
+
+        <button onclick="yes()">أكيد ❤️</button>
+        <button onclick="yes()">طبعاً 🥹</button>
+
+        <p id="answer"></p>
+
+    </div>
+
+</div>
+
+<script>
+
+const messages = [
+    "أول نجمة عشان أول مرة عرفنا بعض كانت بداية حكاية جميلة ❤️",
+    "نجمة عشان كل لحظة حلوة عشناها سوا",
+    "نجمة عشان ضحكتك اللي بتفرق في يومي",
+    "نجمة عشان كل كلامنا وتفاصيلنا الصغيرة",
+    "نجمة عشان مهما حصل ليكي مكانة خاصة عندي",
+    "نجمة عشان وجودك في حياتي مش شبه أي حد",
+    "نجمة عشان كل ذكرى بينا لسه فاكرها",
+    "نجمة عشان نفسي نعمل ذكريات أكتر سوا",
+    "نجمة عشان انتي جزء من أحلى أيامي",
+    "وآخر نجمة عشان اختياري ليكي هيفضل يتكرر كل مرة ❤️"
+];
+
+let opened = 0;
+
+function openSky() {
+    const pass = document.getElementById("password").value;
+
+    if (pass === "2027") {
+        document.getElementById("lock").classList.add("hidden");
+        document.getElementById("sky").classList.remove("hidden");
+    } else {
+        document.getElementById("error").textContent = "الباسورد مش صح، جرب تاني ❤️";
+    }
+}
+
+const stars = document.getElementById("stars");
+
+messages.forEach((message, index) => {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.textContent = "⭐";
+
+    star.addEventListener("click", function() {
+        if (star.dataset.opened === "yes") return;
+
+        star.dataset.opened = "yes";
+        star.textContent = "🌟";
+        opened++;
+
+        const box = document.getElementById("starMessage");
+        box.textContent = message;
+        box.classList.remove("hidden");
+
+        if (opened === messages.length) {
+            document.getElementById("ending").classList.remove("hidden");
+        }
+    });
+
+    stars.appendChild(star);
+});
+
+function yes() {
+    document.getElementById("answer").textContent =
+        "❤️ كل سنة واحنا سوا يا سها";
+}
+
+</script>
+
+</body>
+</html>
